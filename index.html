@@ -741,10 +741,12 @@
   .faq-question .chev { width: 16px; height: 16px; flex-shrink: 0; transition: transform .25s ease; color: var(--sage-dark); }
   .faq-item.open .faq-question .chev { transform: rotate(45deg); }
   .faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height .3s ease;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
   }
+  .faq-answer > * { overflow: hidden; }
+  .faq-item.open .faq-answer { grid-template-rows: 1fr; }
   .faq-answer p { padding: 0 4px 26px; color: var(--ink-soft); font-size: 0.96rem; max-width: 65ch; }
   .faq-cta { text-align: center; margin-top: 44px; }
 
@@ -1545,18 +1547,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.parentElement;
-      const answer = item.querySelector('.faq-answer');
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(open => {
-        open.classList.remove('open');
-        open.querySelector('.faq-answer').style.maxHeight = null;
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-        requestAnimationFrame(() => {
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        });
-      }
+      document.querySelectorAll('.faq-item.open').forEach(open => open.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
     });
   });
 
